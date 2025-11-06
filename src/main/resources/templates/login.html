@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Finance Tracker - Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+<div class="bg-white shadow-lg rounded-2xl p-8 w-full max-w-md">
+    <h2 class="text-4xl font-mono : italic text-center text-black-800 mb-6">Personal Finance Tracker</h2>
+
+    <!-- App Login Form -->
+    <form method="post" th:action="@{/login}" class="space-y-4">
+        <div>
+            <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+            <input id="email" name="username" type="email" required
+                   class="w-full mt-1 p-2 border rounded-md focus:ring-indigo-500 focus:border-indigo-500">
+        </div>
+
+        <div>
+            <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+            <input id="password" name="password" type="password" required
+                   class="w-full mt-1 p-2 border rounded-md focus:ring-indigo-500 focus:border-indigo-500">
+        </div>
+
+        <button type="submit"
+                class="w-full bg-indigo-600 text-white py-2 rounded-md hover:bg-indigo-700 transition duration-200">
+            Sign In
+        </button>
+    </form>
+
+    <!-- Divider -->
+    <div class="flex items-center my-4">
+        <hr class="flex-grow border-gray-300">
+        <span class="px-3 text-gray-500 text-sm">or</span>
+        <hr class="flex-grow border-gray-300">
+    </div>
+
+    <!-- OAuth2 Login Options -->
+    <div class="space-y-3">
+        <a href="/oauth2/authorization/google"
+           class="w-full flex items-center justify-center gap-2 bg-orange-500 text-white py-2 rounded-md hover:bg-orange-700">
+            <img src="https://www.svgrepo.com/show/475656/google-color.svg" class="w-5 h-5" alt="Google"> Sign in with Google
+        </a>
+        <a href="/oauth2/authorization/github"
+           class="w-full flex items-center justify-center gap-2 bg-gray-700 text-white py-2 rounded-md hover:bg-gray-900">
+            <img src="https://www.svgrepo.com/show/475654/github-color.svg" class="w-5 h-5" alt="GitHub"> Sign in with GitHub
+        </a>
+    </div>
+
+    <!-- Register -->
+    <p class="text-sm text-center text-gray-600 mt-6">
+        Don't have an account?
+        <a href="/register" class="text-indigo-600 font-medium hover:underline">Register here</a>
+    </p>
+</div>
+
+</body>
+</html>

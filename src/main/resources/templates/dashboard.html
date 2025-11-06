@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head><title>Dashboard</title></head>
+<body class="p-8 font-sans">
+<h1>Welcome, <span th:text="*{username}">User</span>!</h1>
+<p>Your personal finance dashboard goes here.</p>
+<form th:action="@{/logout}" method="post">
+    <button type="submit">Logout</button>
+</form>
+</body>
+</html>
